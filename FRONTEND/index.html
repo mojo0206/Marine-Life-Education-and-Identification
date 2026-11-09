@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samudra: Indian marine life guide</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="bar">
+<span class="logo">Samudra</span>
+<nav id="nav" aria-label="Sections"></nav>
+</div></header>
+<main>
+
+<section id="identify">
+<h1>Point at a sea creature. Learn what it is.</h1>
+<p class="lead">Upload a photo of marine life from Indian waters. The model suggests the species, then the guide shows its habitat, role in the ecosystem and conservation status.</p>
+<svg class="wave" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 18 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<label class="drop" id="drop"><input type="file" id="file" accept="image/*"><strong>Drop a photo here</strong><br><span class="lead">or tap to choose a JPG or PNG</span></label>
+<div id="idResult" hidden>
+ <div class="prof">
+  <div class="card"><img id="prev" alt="Your uploaded photo" style="width:100%;border-radius:10px;max-height:320px;object-fit:cover"></div>
+  <div class="card"><h2>Top matches</h2><div class="bars" id="bars"></div><div class="row"><button class="btn" id="openTop">Open species profile</button><button class="btn ghost" id="askTop">Ask about it</button></div></div>
+ </div>
+</div>
+<p class="note">Demo mode: matches are simulated in the browser. To use the real MobileNetV2 model, set <code>API_BASE</code> in the script to your Flask server; the page then sends the photo to <code>POST /api/identify</code>.</p>
+</section>
+
+<section id="species" hidden>
+<h2>Species of Indian waters</h2>
+<div class="row" id="regions" role="group" aria-label="Filter by region"></div>
+<div class="row" id="status" role="group" aria-label="Filter by IUCN status"></div>
+<div class="grid" id="grid"></div>
+<div id="profile" hidden></div>
+</section>
+
+<section id="compare" hidden>
+<h2>Compare two species</h2>
+<div class="row"><select id="cA" aria-label="First species"></select><select id="cB" aria-label="Second species"></select></div>
+<div class="scroll"><table id="cTable"></table></div>
+</section>
+
+<section id="ask" hidden>
+<h2>Ask the guide</h2>
+<p class="lead">Answers use only the species facts shown in this guide, and each reply lists the passage it came from.</p>
+<div class="row"><select id="aSp" aria-label="Species"></select>
+<span id="modes" role="group" aria-label="Answer style"></span></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="row"><input type="text" id="q" placeholder="Where does it live? What threatens it?" aria-label="Your question" style="flex:1;min-width:200px"><button class="btn" id="send">Ask</button></div>
+<p class="note">Demo mode: replies are built from the in-page species data. Connect <code>POST /api/chat</code> (Gemini with RAG) through <code>API_BASE</code> for generated answers.</p>
+</section>
+
+<section id="quiz" hidden>
+<h2>Quick quiz</h2>
+<div id="quizBox" class="card"></div>
+</section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
