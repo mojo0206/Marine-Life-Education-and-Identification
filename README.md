@@ -1,6 +1,6 @@
 # AI Based Marine Life Education and Identification Platform
 
-![Samudra Website Preview](assets/samudra-preview.webp)
+![Samudra Website Preview](assets/samudra-preview.png)
 
 An AI-powered platform for marine species identification, biodiversity exploration, and interactive marine life education, with a focus on Indian marine species.
 
